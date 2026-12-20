@@ -71,15 +71,16 @@ async function order() {
   const response = await fetch('/orders', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email: currentEmail(), items, promoCode: promoCode === '' ? undefined : promoCode.toLowerCase() }),
+    body: JSON.stringify({ email: currentEmail(), items, promoCode: promoCode === '' ? undefined : promoCode }),
   });
   const body = await response.json();
   if (!response.ok) {
-    showMessage('Une erreur est survenue', 'error');
+    showMessage(body.error, 'error');
     return;
   }
   showMessage(`Commande ${body.id} confirmée, total ${money(body.total)}`, 'ok');
   await loadMenu();
+  await refreshBalance();
 }
 
 document.getElementById('show-balance').addEventListener('click', refreshBalance);
